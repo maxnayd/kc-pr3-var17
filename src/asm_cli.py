@@ -3,7 +3,8 @@
 import argparse
 import sys
 
-from assembler import AsmError, assemble, format_fields
+from assembler import AsmError, assemble
+from encoder import encode_program, format_bytes
 
 
 def build_parser():
@@ -23,12 +24,15 @@ def main(argv=None):
     try:
         with open(args.source, encoding="utf-8") as src:
             program = assemble(src.read())
+        code = encode_program(program)
+        with open(args.output, "wb") as out:
+            out.write(code)
     except (AsmError, OSError) as err:
         print(f"Ошибка: {err}", file=sys.stderr)
         return 1
+    print(f"Размер двоичного файла: {len(code)} байт")
     if args.test:
-        for _, fields in program:
-            print(format_fields(fields))
+        print(format_bytes(code))
     return 0
 
 
