@@ -56,7 +56,7 @@ def parse_line(text, line_no):
         parser = parse_register if kind == "reg" else parse_immediate
         fields[name] = parser(token, line_no)
         check_range(spec, name, fields[name], line_no)
-    return spec.mnemonic, fields
+    return spec.mnemonic, {f.name: fields[f.name] for f in spec.fields}
 
 
 def assemble(source):
