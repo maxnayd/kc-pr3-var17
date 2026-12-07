@@ -36,6 +36,12 @@ class Machine:
         address = self.registers[fields["B"]] + fields["D"]
         self.memory[self.check_address(address)] = self.registers[fields["C"]]
 
+    def op_popcnt(self, fields):
+        """popcnt: mem[reg[B]] = число единичных бит в mem[reg[C]]."""
+        source = self.check_address(self.registers[fields["C"]])
+        target = self.check_address(self.registers[fields["B"]])
+        self.memory[target] = bin(self.memory[source]).count("1")
+
     def execute(self, name, fields):
         """Выполнить одну декодированную команду."""
         handler = getattr(self, f"op_{name}", None)
