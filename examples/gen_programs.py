@@ -36,6 +36,25 @@ def copy_program(values):
     return lines
 
 
+def popcnt_cell(src, dst):
+    """Строки: mem[dst] = popcnt(mem[src])."""
+    return [
+        f"load r2, {src}",
+        f"load r4, {dst}",
+        "popcnt r4, r2",
+    ]
+
+
+def popcnt_program(values):
+    """Программа: заполнить вектор и применить popcnt поэлементно."""
+    lines = []
+    for index, value in enumerate(values):
+        lines += store_value(SRC_BASE + index, value)
+    for index in range(len(values)):
+        lines += popcnt_cell(SRC_BASE + index, DST_BASE + index)
+    return lines
+
+
 def write_asm(name, lines):
     """Сохранить программу в examples/<name>.asm."""
     with open(os.path.join(HERE, name), "w", encoding="utf-8") as out:
@@ -45,6 +64,14 @@ def write_asm(name, lines):
 def main():
     """Сгенерировать все примеры."""
     write_asm("copy_array.asm", copy_program([11, 22, 33, 44, 55]))
+    write_asm("popcnt_demo.asm", popcnt_program([0, 1, 255, 1023, 2047]))
+    vectors = {
+        "vector_1.asm": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+        "vector_2.asm": [1, 3, 7, 15, 31, 63, 127, 255, 511],
+        "vector_3.asm": [2047, 1365, 682, 1024, 100, 200, 300, 400, 500],
+    }
+    for name, values in vectors.items():
+        write_asm(name, popcnt_program(values))
 
 
 if __name__ == "__main__":

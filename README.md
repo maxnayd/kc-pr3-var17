@@ -71,6 +71,20 @@ python3 src/asm_cli.py examples/copy_array.asm prog.bin
 python3 src/vm_cli.py prog.bin dump.json --range 200:204
 ```
 
+## Тестовая задача: popcnt над вектором длины 9
+
+Программы `examples/vector_1.asm`, `vector_2.asm`, `vector_3.asm`
+записывают вектор в память `100..108` и пишут результат
+`popcnt` поэлементно в `200..208`:
+
+```
+python3 src/asm_cli.py examples/vector_2.asm prog.bin
+python3 src/vm_cli.py prog.bin dump.json --range 200:208
+```
+
+Результат для `vector_2`: `[1, 2, 3, 4, 5, 6, 7, 8, 9]`.
+Файлы генерируются `python3 examples/gen_programs.py`.
+
 ## Тесты
 
 ```
