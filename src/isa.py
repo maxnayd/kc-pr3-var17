@@ -4,7 +4,7 @@ from collections import namedtuple
 
 OPCODE_BITS = 6
 REGISTER_COUNT = 32
-DATA_MEMORY_SIZE = 4096
+DATA_MEMORY_SIZE = 2048
 
 # Поле команды: имя, младший бит, старший бит (включительно).
 Field = namedtuple("Field", "name low high")
